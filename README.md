@@ -14,10 +14,10 @@ export const MyComposition: React.FC = () => {
 	const proRotate = banFrame > 0 ? interpolate(banFrame, [0, 30], [0, 720]) : 0;
 	const shake = frame >= 150 && frame < 290 ? Math.sin(frame * 1.5) * 10 : 0;
 
-	let subtitle = 'HERKES ONUNLA DALGA GEÇTİ...';
-	if (frame >= 150 && frame < 300) subtitle = 'AMA KİMSE GERÇEĞİ BİLMİYORDU!';
-	if (frame >= 300 && frame < 450) subtitle = 'MEĞER OYUNUN YAPIMCISIYMIŞ!';
-	if (frame >= 450) subtitle = 'ASLA GÖRÜNÜŞE ALDANMA! 🔥';
+	let subtitle = 'EVERYONE LAUGHED AT HIM...';
+	if (frame >= 150 && frame < 300) subtitle = 'NOBODY KNEW THE TRUTH!';
+	if (frame >= 300 && frame < 450) subtitle = 'HE CREATED THE GAME!';
+	if (frame >= 450) subtitle = 'NEVER JUDGE A NOOB! 🔥';
 
 	return (
 		<AbsoluteFill
@@ -30,7 +30,6 @@ export const MyComposition: React.FC = () => {
 				transform: `translateX(${shake}px)`,
 			}}
 		>
-			{/* Üst Kanca Başlık */}
 			<div
 				style={{
 					position: 'absolute',
@@ -51,11 +50,10 @@ export const MyComposition: React.FC = () => {
 						boxShadow: '0 10px 30px rgba(0,0,0,0.5)',
 					}}
 				>
-					{isAdmin ? '⚠️ ADMIN MODU AKTİF ⚠️' : 'ROBLOX: 0 ROBUX NOOB'}
+					{isAdmin ? '⚠️ ADMIN MODE ACTIVATED ⚠️' : 'ROBLOX: 0 ROBUX NOOB'}
 				</span>
 			</div>
 
-			{/* Sohbet Balonu */}
 			{frame >= 140 && frame < 440 && (
 				<div
 					style={{
@@ -76,12 +74,11 @@ export const MyComposition: React.FC = () => {
 					}}
 				>
 					{isAdmin
-						? 'KOMUT: /BAN KING_PRO 💀'
-						: 'KING_PRO: "EZİK NOOB, SUNUCUDAN ÇIK!"'}
+						? 'COMMAND: /BAN KING_PRO 💀'
+						: 'KING_PRO: "LEAVE THE SERVER, NOOB!"'}
 				</div>
 			)}
 
-			{/* Karakterler Alanı */}
 			<div
 				style={{
 					position: 'absolute',
@@ -92,7 +89,6 @@ export const MyComposition: React.FC = () => {
 					alignItems: 'flex-end',
 				}}
 			>
-				{/* NOOB / ADMIN KARAKTERİ */}
 				<div
 					style={{
 						display: 'flex',
@@ -112,7 +108,6 @@ export const MyComposition: React.FC = () => {
 					>
 						{isAdmin ? '👑 GAME CREATOR' : '0 ROBUX'}
 					</div>
-					{/* Kafa */}
 					<div
 						style={{
 							width: 130,
@@ -130,7 +125,6 @@ export const MyComposition: React.FC = () => {
 						<div style={{width: 22, height: 22, borderRadius: '50%', backgroundColor: isAdmin ? '#dc2626' : '#000'}} />
 						<div style={{width: 22, height: 22, borderRadius: '50%', backgroundColor: isAdmin ? '#dc2626' : '#000'}} />
 					</div>
-					{/* Gövde */}
 					<div
 						style={{
 							width: 190,
@@ -140,14 +134,12 @@ export const MyComposition: React.FC = () => {
 							borderRadius: 14,
 						}}
 					/>
-					{/* Bacaklar */}
 					<div style={{display: 'flex', gap: 10}}>
 						<div style={{width: 85, height: 170, backgroundColor: '#16a34a', border: '6px solid #000'}} />
 						<div style={{width: 85, height: 170, backgroundColor: '#16a34a', border: '6px solid #000'}} />
 					</div>
 				</div>
 
-				{/* KING_PRO KARAKTERİ */}
 				{frame >= 90 && (
 					<div
 						style={{
@@ -201,7 +193,6 @@ export const MyComposition: React.FC = () => {
 				)}
 			</div>
 
-			{/* Dinamik Alt Yazı */}
 			<div
 				style={{
 					position: 'absolute',
@@ -229,4 +220,3 @@ export const MyComposition: React.FC = () => {
 		</AbsoluteFill>
 	);
 };
-
