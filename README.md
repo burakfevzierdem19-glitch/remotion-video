@@ -1,7 +1,7 @@
 import React from 'react';
-import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Composition, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 
-export const MyComposition: React.FC = () => {
+const RobloxVideo: React.FC = () => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 
@@ -218,5 +218,18 @@ export const MyComposition: React.FC = () => {
 				</div>
 			</div>
 		</AbsoluteFill>
+	);
+};
+
+export const MyComposition: React.FC = () => {
+	return (
+		<Composition
+			id="RobloxShorts"
+			component={RobloxVideo}
+			durationInFrames={600}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
 	);
 };
